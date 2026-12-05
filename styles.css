@@ -156,6 +156,7 @@ img { display: block; max-width: 100%; }
   font: 600 clamp(1.24rem, 2.25vw, 1.8rem)/1.28 var(--heading);
   text-wrap: pretty;
 }
+.question-context { margin: 0 0 16px; color: var(--fog); }
 .quest-screen--standard {
   grid-template-columns: minmax(0, 1.32fr) minmax(0, 1fr);
   grid-template-areas: 'heading question' 'art question' 'art feedback';
@@ -233,6 +234,51 @@ img { display: block; max-width: 100%; }
 .target strong { font-weight: 650; }
 .target-value { color: var(--gold); font-size: .81rem; }
 .target.assigned { border-color: #9ab894; }
+.match-board--pairs { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+.match-board--pairs .tokens { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.match-board--pairs .token { font-size: .88rem; }
+.pair-label {
+  display: grid;
+  grid-template-columns: 25px minmax(0, 1fr);
+  align-items: start;
+  gap: 8px;
+}
+.pair-key {
+  display: grid;
+  place-items: center;
+  min-height: 24px;
+  border: 1px solid #e1b87069;
+  border-radius: 4px;
+  background: #e1b87017;
+  color: var(--gold);
+  font-size: .81rem;
+  font-weight: 700;
+}
+.token-destination {
+  display: block;
+  margin: 4px 0 0 33px;
+  color: #b7d4b0;
+  font-size: .76rem;
+}
+.token-destination:empty { display: none; }
+.match-progress { margin: 0; color: var(--fog); font-size: .84rem; }
+.pair-row { display: flex; align-items: stretch; min-width: 0; }
+.pair-row .target { flex: 1 1 0; }
+.pair-row .target-value { padding: 5px 8px; border-radius: 4px; color: var(--fog); background: #091c17; }
+.pair-row .target.assigned .target-value { background: #294536; color: var(--paper); }
+.pair-row .target:has(+ .pair-remove:not([hidden])) { border-radius: 6px 0 0 6px; }
+.pair-remove {
+  flex: 0 0 auto;
+  border: 1px solid #9ab894;
+  border-left: 0;
+  border-radius: 0 6px 6px 0;
+  background: #183229;
+  padding: 6px 9px;
+  color: #dfecd9;
+  font-size: .75rem;
+}
+.pair-remove:hover { background: #2c4635; }
+.match-board--pairs.choosing .target:not(:disabled) { border-color: #c8a562; }
 
 .quest-screen--crossroads {
   width: min(1280px, 100%);
@@ -408,6 +454,7 @@ img { display: block; max-width: 100%; }
   .menu-shade { background: linear-gradient(90deg, #061719ed, #061719a1 85%); }
   .quest-screen--crossroads .question-card { margin: 0; }
   .quest-screen--crossroads .answers { grid-template-columns: 1fr; }
+  .match-board--pairs .tokens { grid-template-columns: minmax(0, 1fr); }
   .quest-screen--crossroads, .quest-screen--standard { gap: 12px; }
   .defeat { align-items: end; padding-bottom: 42px; background-position: 34% center; }
   .defeat-card { padding: 17px; background: #101f20e8; border: 1px solid #cea55a55; border-radius: 8px; }

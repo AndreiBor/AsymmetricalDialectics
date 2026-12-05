@@ -4,9 +4,9 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#071b1d">
-  <title>Путь истинного ученика — сказочный квест</title>
+  <title>Путь ученика — сказочный квест</title>
   <!-- Update the asset versions when the scene markup, script, or styles change. -->
-  <link rel="stylesheet" href="styles.css?v=2">
+  <link rel="stylesheet" href="styles.css?v=3">
 </head>
 <body>
   <div id="app">
@@ -29,7 +29,7 @@
       <div class="menu-shade"></div>
       <div class="menu-content">
         <div class="eyebrow">Интерактивный сказочный квест</div>
-        <h1>Путь истинного<br><em>ученика</em></h1>
+        <h1>Путь <em>ученика</em></h1>
         <p>Пройди восемнадцать испытаний несимметричной диалектики и освободи возлюбленную из царства Кощея.</p>
         <button class="primary big" id="startBtn"><span>Начать квест</span><b>→</b></button>
         <button class="continue-btn" id="continueBtn" hidden>Продолжить с испытания <span></span></button>
@@ -54,6 +54,7 @@
         </div>
       </figure>
       <article class="question-card">
+        <p id="questionContext" class="question-context" hidden></p>
         <h3 id="questionText"></h3>
         <div id="answerArea"></div>
       </article>
@@ -65,6 +66,6 @@
   </template>
 
   <div id="toast" class="toast" role="status"></div>
-  <script src="game.js?v=2"></script>
+  <script src="game.js?v=3"></script>
 </body>
 </html>
