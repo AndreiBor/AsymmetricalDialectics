@@ -19,7 +19,7 @@
       </div>
     </header>
 
-    <main id="screen" aria-live="polite"></main>
+    <main id="screen"></main>
   </div>
 
   <template id="menuTemplate">
@@ -37,25 +37,29 @@
           <button id="menuSfx">✦ <span>Звуки</span><i></i></button>
         </div>
       </div>
-      <div class="scroll-hint">Листай историю поступками <span>⌄</span></div>
     </section>
   </template>
 
   <template id="sceneTemplate">
-    <section class="quest-screen">
-      <div class="scene-stage" id="sceneStage">
-        <div class="moon"></div><div class="mist m1"></div><div class="mist m2"></div>
-        <div class="scene-symbol" id="sceneSymbol"></div>
-        <div class="rider" aria-hidden="true"><span class="cape"></span><span class="head"></span><span class="body"></span><span class="horse"></span></div>
-        <div class="stage-caption"><span id="sceneKicker"></span><h2 id="sceneTitle"></h2></div>
-      </div>
+    <section class="quest-screen" aria-labelledby="sceneTitle">
+      <header class="chapter-heading">
+        <div class="chapter-number eyebrow" id="questionNumber"></div>
+        <h2 id="sceneTitle" tabindex="-1"></h2>
+        <p id="storyText"></p>
+      </header>
+      <figure class="scene-stage" id="sceneStage">
+        <div class="scene-picture">
+          <img id="sceneImage" alt="" width="840" height="560">
+        </div>
+      </figure>
       <article class="question-card">
-        <div class="question-number" id="questionNumber"></div>
-        <p class="story" id="storyText"></p>
         <h3 id="questionText"></h3>
         <div id="answerArea"></div>
-        <div id="feedback" class="feedback" role="status"></div>
       </article>
+      <div id="feedback" class="feedback" hidden>
+        <div role="status"></div>
+        <button type="button" class="primary feedback-action"></button>
+      </div>
     </section>
   </template>
 
