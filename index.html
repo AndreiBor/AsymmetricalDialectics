@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#071b1d">
+  <title>Путь истинного ученика — сказочный квест</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="app">
+    <header class="topbar" hidden>
+      <button class="brand" id="homeBtn" aria-label="В главное меню"><span>ᚱ</span> Путь ученика</button>
+      <div class="journey"><div id="progressFill"></div></div>
+      <span class="counter" id="counter"></span>
+      <div class="sound-controls">
+        <button id="musicBtn" class="icon-btn" aria-label="Включить или выключить музыку">♫</button>
+        <button id="sfxBtn" class="icon-btn" aria-label="Включить или выключить звуки">✦</button>
+      </div>
+    </header>
+
+    <main id="screen" aria-live="polite"></main>
+  </div>
+
+  <template id="menuTemplate">
+    <section class="menu-screen">
+      <div class="menu-art"></div>
+      <div class="menu-shade"></div>
+      <div class="menu-content">
+        <div class="eyebrow">Интерактивный сказочный квест</div>
+        <h1>Путь истинного<br><em>ученика</em></h1>
+        <p>Пройди восемнадцать испытаний несимметричной диалектики и освободи возлюбленную из царства Кощея.</p>
+        <button class="primary big" id="startBtn"><span>Начать квест</span><b>→</b></button>
+        <button class="continue-btn" id="continueBtn" hidden>Продолжить с испытания <span></span></button>
+        <div class="menu-audio">
+          <button id="menuMusic">♫ <span>Музыка</span><i></i></button>
+          <button id="menuSfx">✦ <span>Звуки</span><i></i></button>
+        </div>
+      </div>
+      <div class="scroll-hint">Листай историю поступками <span>⌄</span></div>
+    </section>
+  </template>
+
+  <template id="sceneTemplate">
+    <section class="quest-screen">
+      <div class="scene-stage" id="sceneStage">
+        <div class="moon"></div><div class="mist m1"></div><div class="mist m2"></div>
+        <div class="scene-symbol" id="sceneSymbol"></div>
+        <div class="rider" aria-hidden="true"><span class="cape"></span><span class="head"></span><span class="body"></span><span class="horse"></span></div>
+        <div class="stage-caption"><span id="sceneKicker"></span><h2 id="sceneTitle"></h2></div>
+      </div>
+      <article class="question-card">
+        <div class="question-number" id="questionNumber"></div>
+        <p class="story" id="storyText"></p>
+        <h3 id="questionText"></h3>
+        <div id="answerArea"></div>
+        <div id="feedback" class="feedback" role="status"></div>
+      </article>
+    </section>
+  </template>
+
+  <div id="toast" class="toast" role="status"></div>
+  <script src="game.js"></script>
+</body>
+</html>
