@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#071b1d">
   <title>Путь ученика — сказочный квест</title>
   <!-- Update the asset versions when the scene markup, script, or styles change. -->
-  <link rel="stylesheet" href="styles.css?v=3">
+  <link rel="stylesheet" href="styles.css?v=4">
 </head>
 <body>
   <div id="app">
@@ -16,6 +16,7 @@
       <span class="counter" id="counter"></span>
       <div class="sound-controls">
         <button id="musicBtn" class="icon-btn" aria-label="Включить или выключить музыку">♫</button>
+        <input class="music-volume" type="range" min="0" max="100" step="1" aria-label="Громкость музыки">
         <button id="sfxBtn" class="icon-btn" aria-label="Включить или выключить звуки">✦</button>
       </div>
     </header>
@@ -30,12 +31,16 @@
       <div class="menu-content">
         <div class="eyebrow">Интерактивный сказочный квест</div>
         <h1>Путь <em>ученика</em></h1>
-        <p>Пройди восемнадцать испытаний несимметричной диалектики и освободи возлюбленную из царства Кощея.</p>
+        <p>Пройди семнадцать испытаний несимметричной диалектики и освободи возлюбленную из царства Кощея.</p>
         <button class="primary big" id="startBtn"><span>Начать квест</span><b>→</b></button>
         <button class="continue-btn" id="continueBtn" hidden>Продолжить с испытания <span></span></button>
         <div class="menu-audio">
           <button id="menuMusic">♫ <span>Музыка</span><i></i></button>
           <button id="menuSfx">✦ <span>Звуки</span><i></i></button>
+          <label class="volume-label">
+            <span>Громкость музыки</span>
+            <input class="music-volume" type="range" min="0" max="100" step="1">
+          </label>
         </div>
       </div>
     </section>
@@ -66,6 +71,6 @@
   </template>
 
   <div id="toast" class="toast" role="status"></div>
-  <script src="game.js?v=3"></script>
+  <script src="game.js?v=4"></script>
 </body>
 </html>
