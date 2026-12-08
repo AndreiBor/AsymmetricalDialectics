@@ -144,7 +144,7 @@ const sceneArtwork = [
   ['15-guard', 'Стражник протягивает витязю топор палача. Рядом стоит испуганный невиновный человек.'],
   ['16-prison', 'Витязь находится в одной камере с другими заключёнными и делится с ними хлебом.'],
   ['17-freedom', 'Витязь и его товарищи выходят из темницы на рассвете.'],
-  ['18-koschei', 'Витязь и дружина стоят перед замком Кощея.']
+  ['18-koschei', 'Витязь держит булаву с рынка. Над замком Кощея клубятся грозовые тучи и сверкают молнии.']
 ];
 
 const letters = 'АБВГ';
@@ -311,7 +311,8 @@ function render() {
   title.textContent = sc.t;
   image.alt = description;
   const revisedArtwork = ['02-dragon', '05-feast', '15-guard', '16-prison'].includes(filename);
-  image.src = 'assets/scenes/' + filename + '.webp' + (revisedArtwork ? '?v=4' : '');
+  const artworkVersion = filename === '18-koschei' ? '?v=5' : revisedArtwork ? '?v=4' : '';
+  image.src = 'assets/scenes/' + filename + '.webp' + artworkVersion;
   addSceneMotion(image, filename);
   document.querySelector('#questionNumber').textContent = 'Испытание ' + (current + 1) + ' из ' + scenes.length;
   const story = document.querySelector('#storyText');
@@ -349,12 +350,82 @@ function addSceneMotion(image, filename) {
   }
   if (filename === '15-guard') {
     picture.classList.add('scene-picture--guard');
-    const gesture = document.createElement('img');
-    gesture.className = 'guard-gesture';
-    gesture.src = image.src;
-    gesture.alt = '';
-    picture.append(gesture);
   }
+
+  const atmosphere = sceneAtmosphere[filename];
+  if (!atmosphere) return;
+  picture.classList.add('scene-picture--atmosphere');
+  const layer = addEffect(picture, 'scene-atmosphere');
+  layer.setAttribute('aria-hidden', 'true');
+  atmosphere(layer, image);
+}
+
+const sceneAtmosphere = {
+  '01-crossroads'(layer, image) {
+    addPaintedLayer(layer, image, 'crossroads-clouds');
+    addPaintedLayer(layer, image, 'crossroads-canopy');
+    addEffect(layer, 'passing-cloud-shadows');
+  },
+  '05-feast'(layer) {
+    addCandles(layer, [[46.2, 39.5], [48.3, 36.3], [50.8, 38.8]]);
+  },
+  '06-church'(layer) {
+    addEffect(layer, 'church-rays');
+    addCandles(layer, [[62, 57.1], [67.2, 56.9], [71, 57], [75.7, 56.2]]);
+  },
+  '09-company'(layer) {
+    const fire = addEffect(layer, 'campfire');
+    for (let i = 0; i < 3; i++) addEffect(fire, 'campfire-tongue');
+    for (let i = 0; i < 8; i++) {
+      const ember = addEffect(fire, 'campfire-ember');
+      ember.style.left = (22 + (i * 13) % 57) + '%';
+      ember.style.setProperty('--delay', (-i * .53) + 's');
+      ember.style.setProperty('--drift', ((i % 5) - 2) * 11 + 'px');
+    }
+  },
+  '13-giant'(layer, image) {
+    addPaintedLayer(layer, image, 'wind-grass');
+    const wind = addEffect(layer, 'giant-gust');
+    for (let i = 0; i < 3; i++) addEffect(wind, 'gust-stream');
+    for (let i = 0; i < 10; i++) {
+      const leaf = addEffect(wind, 'gust-leaf');
+      leaf.style.top = (17 + (i * 13) % 64) + '%';
+      leaf.style.setProperty('--delay', (-i * .43) + 's');
+      leaf.style.setProperty('--flight', (2.8 + (i % 4) * .32) + 's');
+      leaf.style.setProperty('--spin', (190 + i * 36) + 'deg');
+    }
+  },
+  '18-koschei'(layer, image) {
+    addPaintedLayer(layer, image, 'storm-clouds');
+    addEffect(layer, 'storm-swirls');
+    addEffect(layer, 'lightning-glow');
+    const bolt = addEffect(layer, 'lightning-strike');
+    addEffect(bolt, 'lightning-branch');
+  }
+};
+
+function addEffect(parent, className) {
+  const part = document.createElement('span');
+  part.className = className;
+  parent.append(part);
+  return part;
+}
+
+function addPaintedLayer(parent, artwork, effect) {
+  const movingLayer = document.createElement('img');
+  movingLayer.className = 'painted-motion ' + effect;
+  movingLayer.alt = '';
+  movingLayer.src = artwork.src;
+  parent.append(movingLayer);
+}
+
+function addCandles(layer, coordinates) {
+  coordinates.forEach(([x, y], i) => {
+    const flame = addEffect(layer, 'candle-flame');
+    flame.style.left = x + '%';
+    flame.style.top = y + '%';
+    flame.style.setProperty('--delay', (-i * .41) + 's');
+  });
 }
 
 function renderChoices(sc, crossroads) {
